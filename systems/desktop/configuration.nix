@@ -37,7 +37,11 @@
     };
     displayManager.ly.enable = true;
     xscreensaver.enable = true;
-    libinput.enable = true;
+    libinput = {
+      enable = true;
+      mouse.middleEmulation = false;
+      touchpad.middleEmulation = false;
+    };
     # Keyboard layout
     xserver.xkb = {
       layout = "us";
@@ -48,8 +52,15 @@
   # XDG Portal
   xdg.portal = {
     enable = true;
-    config.common.default = [ "gtk" ];
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.common = {
+      default = [ "gtk" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "xapp" "gtk" ];
+      "org.freedesktop.impl.portal.Screenshot" = [ "xapp" "gtk" ];
+    };
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-xapp
+    ];
   };
 
   security.pam.services.xscreensaver.enable = true;

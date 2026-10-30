@@ -35,6 +35,7 @@ in
       ripgrep
       fd
       ffmpeg
+      ncpamixer
       # Other apps, you maybe want these
       firefox
       equibop
@@ -44,6 +45,7 @@ in
       osu-lazer-bin
       xmobar
       tex
+      losslesscut
       # Fonts, you maybe want these / feel free to add your own
       nerd-fonts.jetbrains-mono
       nerd-fonts.iosevka-term

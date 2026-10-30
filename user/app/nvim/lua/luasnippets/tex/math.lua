@@ -94,5 +94,35 @@ return {
     {
     c(1,{t(""),t("sup"),t("inf")}), i(2)
     }),
+    {condition = in_mathzone}),
+    -- Short exact sequence
+    s({trig="ses", snippetType="autosnippet"},
+    fmta([[
+    \begin{tikzcd} 0 \arrow[r] & <> \arrow[r, "<>"] & <> \arrow[r, "<>"] & <> \arrow[r] & 0 \end{tikzcd}
+    ]],
+    {
+    i(1),
+    i(2),
+    i(3),
+    i(4),
+    i(5)
+    }),
+    {condition = in_mathzone}),
+    -- Commuting triangle
+    s({trig="tri", snippetType="autosnippet"},
+    fmta([[
+    \begin{tikzcd}[row sep=large,column sep=large]
+    <> \arrow[r, "<>"] \arrow[d, "<>"] & <> \arrow[dl, "<>"] \\
+    <> &
+    \end{tikzcd}
+    ]],
+    {
+    i(1),
+    i(2),
+    i(3),
+    i(4),
+    i(5),
+    i(6)
+    }),
     {condition = in_mathzone})
 }

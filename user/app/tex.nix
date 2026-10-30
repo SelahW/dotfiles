@@ -11,4 +11,6 @@ pkgs:
     amscls
     graphics
     hyperref
+    microtype
+    collection-fontsrecommended
   ])
