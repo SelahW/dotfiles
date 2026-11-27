@@ -2,6 +2,7 @@
   description = "My System Flake";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:nixos/nixos-hardware/master";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     home-manager = {
@@ -20,10 +21,14 @@
             ./systems/desktop/mount-hdd.nix
             home-manager.nixosModules.home-manager
             {
-              home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.sharedModules = [ spicetify-nix.homeManagerModules.default ];
-              home-manager.users.theo = ./user/home.nix;
+              home-manager = {
+                useUserPackages = true;
+                useGlobalPkgs = true;
+                extraSpecialArgs = { inherit inputs; };
+                sharedModules = [ spicetify-nix.homeManagerModules.default ];
+                users.theo = ./user/home.nix;
+                backupFileExtension = "backup";
+              };
             }
           ];
         };
@@ -37,7 +42,10 @@
       };
       homeConfigurations = {
         "dotfiles-linux" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          pkgs = import nixpkgs {
+            system = "x86_64-linux";
+            config.allowUnfree = true;
+          };
           extraSpecialArgs = { inherit inputs; };
           modules = [
             ./user/home.nix
@@ -45,7 +53,10 @@
           ];
         };
         "dotfiles-mac" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+          pkgs = import nixpkgs {
+            system = "aarch64-darwin";
+            config.allowUnfree = true;
+          };
           extraSpecialArgs = { inherit inputs; };
           modules = [
             ./user/home.nix

@@ -51,7 +51,7 @@ Execute the file
 to populate your username and architecture into `home.nix`.
 
 > [!IMPORTANT]
-> This installation will install symlinks pointing to the nix store and populate them in `~/.config`. By default, it will _not_ overwrite files, or back them up. If there are existing files (for example `~/.config/nvim/init.lua`) the build will fail.
+> This installation will install symlinks pointing to the nix store and populate them in `~/.config`. By default, it will _not_ overwrite files, but it will back them up. If there are existing files (for example `~/.config/nvim/init.lua`) the build will back those up instead of failing.
 
 > [!IMPORTANT]
 > Do not run as root, and do not target the `.#theo-desktop` flake output. That is tailored to my system and will likely do weird things on yours.

@@ -1,7 +1,8 @@
 { pkgs, inputs, ... }:
 let
   identity = import ./identity.nix;
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
+  unstablePkgs = import inputs.nixpkgs-unstable { system = pkgs.stdenv.hostPlatform.system; };
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   tex = import ./app/tex.nix pkgs;
 in
 {
@@ -14,9 +15,6 @@ in
     ./app/xmonad.nix
     ./app/zathura.nix
   ];
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   targets.genericLinux.enable = true;
   home = {
@@ -38,14 +36,15 @@ in
       ncpamixer
       # Other apps, you maybe want these
       firefox
-      equibop
+      unstablePkgs.ladybird
+      unstablePkgs.equibop
       feh
       vlc
       steam
       osu-lazer-bin
       xmobar
       tex
-      losslesscut
+      unstablePkgs.losslesscut
       # Fonts, you maybe want these / feel free to add your own
       nerd-fonts.jetbrains-mono
       nerd-fonts.iosevka-term
@@ -75,8 +74,7 @@ in
       serif = [ "Noto Serif" ];
     };
   };
-  dconf.settings = { "org/gnome/desktop/interface" = { color-scheme = "prefer-dark"; };
-  };
+  dconf.settings = { "org/gnome/desktop/interface" = { color-scheme = "prefer-dark"; }; };
   programs = {
     git.enable = true;
     obs-studio = {

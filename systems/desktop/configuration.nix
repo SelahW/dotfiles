@@ -2,13 +2,17 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{config, lib, pkgs, ...}: {
+{pkgs, ...}: {
   imports = [
   ./hardware-configuration.nix
   ];
 
   # Settings
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+      warn-dirty = false;
+      auto-optimise-store = true;
+  };
   nixpkgs.config.allowUnfree = true;
   
   # Graphics & OTD
@@ -70,11 +74,15 @@
   boot.loader = {
     systemd-boot = {
       enable = true;
+      configurationLimit = 10;
       consoleMode = "max";
     };
     efi.canTouchEfiVariables = true;
   };
-  boot.kernelModules = [ "uinput" ];
+  boot = {
+    kernelModules = [ "uinput" ];
+    binfmt.emulatedSystems = [ "aarch64-linux" ];
+  };
 
   # Networking
   networking.hostName = "theo-desktop";
@@ -113,6 +121,8 @@
     dconf.enable = true;
     zsh.enable = true;
   };
+  # For Ladybird
+  fonts.fontDir.enable = true;
 
   # ZSH default
   users.defaultUserShell = pkgs.zsh;
