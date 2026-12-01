@@ -54,6 +54,10 @@ in
       nerd-fonts.fantasque-sans-mono
       inter
       noto-fonts
+    ] ++ lib.optionals identity.isLaptop [
+      # Laptop stuff
+      brightnessctl
+      xss-lock
     ];
     username = identity.username;
     homeDirectory = "/${identity.homeDir}${identity.username}";
@@ -65,6 +69,11 @@ in
       gtk.enable = true;
       x11.enable = true;
     };
+  };
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
   };
   fonts.fontconfig = {
     enable = true;

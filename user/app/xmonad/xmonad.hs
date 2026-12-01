@@ -27,20 +27,25 @@ main :: IO ()
 main = xmonad
      . ewmhFullscreen
      . ewmh
-     . withEasySB (statusBarProp "xmobar" (pure def)) defToggleStrutsKey
+     . withEasySB (statusBarProp "xmobar" (pure myXmobarPP)) defToggleStrutsKey
      $ myConfig
 
 myConfig = def
     { modMask = mod4Mask -- Rebind Mod to Super
     , focusFollowsMouse = False
-    , startupHook = fixMonitors >> setDefaultCursor xC_left_ptr
+    , startupHook = fixMonitors
+      >> setDefaultCursor xC_left_ptr 
+      >> spawnOnce "xset dpms 0 0 600"
+      >> spawnOnce "xss-lock --transfer-sleep-lock -- env XSECURELOCK_BLANK_TIMEOUT=5 xsecurelock --nofork"
     , layoutHook = myLayout
     } `additionalKeysP`
-    [ ("M-<Delete>", spawn "xscreensaver-command -lock")
-    , ("<XF86AudioRaiseVolume>", spawn "wpctl set-volume -l 1.0 @DEFAULT_SINK@ 5%+")
-    , ("<XF86AudioLowerVolume>", spawn "wpctl set-volume @DEFAULT_SINK@ 5%-")
-    , ("<XF86AudioMute>", spawn "wpctl set-mute @DEFAULT_SINK@ toggle")
-    , ("M-q",        kill)
+    [ ("M-<Delete>", spawn "XSECURELOCK_BLANK_TIMEOUT=5 xsecurelock")
+    , ("<XF86MonBrightnessUp>",   spawn "brightnessctl set +5%")
+    , ("<XF86MonBrightnessDown>", spawn "brightnessctl set 5%-")
+    , ("<XF86AudioRaiseVolume>",  spawn "wpctl set-volume -l 1.0 @DEFAULT_SINK@ 5%+")
+    , ("<XF86AudioLowerVolume>",  spawn "wpctl set-volume @DEFAULT_SINK@ 5%-")
+    , ("<XF86AudioMute>",         spawn "wpctl set-mute @DEFAULT_SINK@ toggle")
+    , ("M-q", kill)
     , ("M-<F12>",    spawn "if type xmonad; then xmonad --recompile && xmonad --restart; else xmessage xmonad not in \\$PATH: \"$PATH\"; fi")
     , ("M-t",        spawn "ghostty")
     , ("M-d",        spawn "rofi -show drun")
@@ -54,6 +59,15 @@ myConfig = def
     , ("M-S-e",      screenWorkspace 0 >>= flip whenJust (windows . W.shift))
     ]
 
+myXmobarPP :: PP
+myXmobarPP = def
+    { ppCurrent = xmobarColor "#A7C080" "" . wrap "[" "]"
+    , ppVisible = xmobarColor "#83C092" "" . wrap "(" ")"
+    , ppHidden  = xmobarColor "#D3C6AA" ""
+    , ppTitle   = xmobarColor "#D3C6AA" "" . shorten 50
+    , ppLayout  = xmobarColor "#7FBBB3" ""
+    , ppSep     = " | "
+    }
 
 myWorkspaces :: [String]
 myWorkspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
