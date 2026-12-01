@@ -34,13 +34,12 @@
       pulse.enable = true;
       jack.enable = true;
     };
-    # XMonad, Ly, xscreensaver
+    # XMonad, Ly 
     xserver = {
       enable = true;
       windowManager.xmonad.enable = true;
     };
     displayManager.ly.enable = true;
-    xscreensaver.enable = true;
     libinput = {
       enable = true;
       mouse.middleEmulation = false;
@@ -67,7 +66,6 @@
     ];
   };
 
-  security.pam.services.xscreensaver.enable = true;
   security.rtkit.enable = true;
 
   # Bootloader.
@@ -114,12 +112,13 @@
   };
 
   # System Packages
-  environment.systemPackages = with pkgs; [xinit xscreensaver];
+  environment.systemPackages = with pkgs; [xinit];
   
   # Dbus and Zsh
   programs = {
     dconf.enable = true;
     zsh.enable = true;
+    xsecurelock.enable = true;
   };
   # For Ladybird
   fonts.fontDir.enable = true;
