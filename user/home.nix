@@ -58,6 +58,7 @@ in
       # Laptop stuff
       brightnessctl
       xss-lock
+      tailscale
     ];
     username = identity.username;
     homeDirectory = "/${identity.homeDir}${identity.username}";
